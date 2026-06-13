@@ -136,7 +136,7 @@ export default function CapabilitiesGrid() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 0.1 }}
-          className="text-neutral-400 max-w-xl mx-auto text-lg"
+          className="text-neutral-300 max-w-xl mx-auto text-lg"
         >
           Scroll to rotate through our core technological competencies.
         </motion.p>
@@ -173,24 +173,26 @@ export default function CapabilitiesGrid() {
                 onClick={() => setActiveIndex(idx)}
               >
                 <div
-                  className={`h-[500px] p-10 rounded-3xl glass-card flex flex-col justify-between cursor-pointer transition-all duration-300 ${isFront ? "border-2" : "border border-white/5"
+                  className={`h-[500px] p-10 rounded-3xl flex flex-col justify-between cursor-pointer transition-all duration-300 ${isFront ? "border-2" : "border border-white/10"
                     }`}
                   style={{
-                    borderColor: isFront ? `${cap.color}50` : undefined,
+                    backdropFilter: "blur(16px)",
+                    WebkitBackdropFilter: "blur(16px)",
+                    borderColor: isFront ? `${cap.color}60` : undefined,
                     boxShadow: isFront
-                      ? `0 0 80px ${cap.color}20, 0 30px 80px rgba(0,0,0,0.6)`
+                      ? `0 0 80px ${cap.color}30, 0 30px 80px rgba(0,0,0,0.6)`
                       : "0 10px 40px rgba(0,0,0,0.3)",
                     background: isFront
-                      ? `linear-gradient(145deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.01) 100%)`
-                      : undefined,
+                      ? `linear-gradient(145deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 100%)`
+                      : `linear-gradient(145deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.01) 100%)`,
                   }}
                 >
                   <div>
                     <div
-                      className="w-20 h-20 rounded-2xl flex items-center justify-center mb-8 border border-white/10"
+                      className="w-20 h-20 rounded-2xl flex items-center justify-center mb-8 border border-white/15"
                       style={{
-                        backgroundColor: `${cap.color}15`,
-                        borderColor: `${cap.color}30`,
+                        backgroundColor: `${cap.color}25`,
+                        borderColor: `${cap.color}40`,
                       }}
                     >
                       <Icon className="w-10 h-10" style={{ color: cap.color }} />
@@ -206,7 +208,7 @@ export default function CapabilitiesGrid() {
                           animate={{ opacity: 1, y: 0 }}
                           exit={{ opacity: 0, y: -10 }}
                           transition={{ duration: 0.3 }}
-                          className="text-neutral-300 text-lg leading-relaxed"
+                          className="text-neutral-200 text-lg leading-relaxed"
                         >
                           {cap.description}
                         </motion.p>

@@ -11,7 +11,7 @@ interface FactorySceneProps {
 
 function FactoryModel() {
   const { scene } = useGLTF("/factory_industrial_installation.glb");
-  
+
   useMemo(() => {
     scene.traverse((child) => {
       if ((child as THREE.Mesh).isMesh) {
@@ -29,7 +29,7 @@ function FactoryModel() {
     const scrollY = window.scrollY;
     const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
     const t = maxScroll > 0 ? scrollY / maxScroll : 0;
-    
+
     // Rotate the model slightly as we scroll
     groupRef.current.rotation.y = t * Math.PI * 0.5; // 90 degree rotation across the page
   });
@@ -53,28 +53,28 @@ function CameraController() {
     const scrollY = window.scrollY;
     const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
     const t = maxScroll > 0 ? scrollY / maxScroll : 0;
-    
+
     // Mouse parallax offset (-1 to 1)
     const mouseX = state.pointer.x;
     const mouseY = state.pointer.y;
-    
+
     // Base camera position based on scroll
     const baseX = THREE.MathUtils.lerp(35, -15, t);
     const baseY = THREE.MathUtils.lerp(25, 10, t);
     const baseZ = THREE.MathUtils.lerp(45, 20, t);
-    
+
     // Add mouse influence to the camera position
     camera.position.x = THREE.MathUtils.lerp(camera.position.x, baseX + mouseX * 5, 0.05);
     camera.position.y = THREE.MathUtils.lerp(camera.position.y, baseY + mouseY * 5, 0.05);
     camera.position.z = THREE.MathUtils.lerp(camera.position.z, baseZ, 0.05);
-    
+
     // Base look target based on scroll
     targetLookAt.current.set(
       THREE.MathUtils.lerp(0, 5, t),
       THREE.MathUtils.lerp(0, 0, t),
       THREE.MathUtils.lerp(0, -5, t)
     );
-    
+
     // Add mouse influence to the look target (inverse of position for a nice parallax orbit feel)
     targetLookAt.current.x -= mouseX * 2;
     targetLookAt.current.y += mouseY * 2;
@@ -92,17 +92,18 @@ export default function FactoryScene() {
       className="!fixed inset-0 w-full h-full"
       camera={{ fov: 45, position: [30, 20, 40] }}
       dpr={[1, 1.5]}
-      gl={{ antialias: true, alpha: true }}
+      shadows
+      gl={{ antialias: true, alpha: true, toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 1.2 }}
     >
       <Suspense fallback={null}>
-        {/* Neutral lighting to show the model's true colors */}
-        <ambientLight intensity={0.8} color="#ffffff" />
-        <directionalLight position={[20, 30, 20]} intensity={1.5} color="#ffffff" castShadow />
-        <directionalLight position={[-20, 20, -20]} intensity={0.5} color="#ffffff" />
-        
-        {/* Soft environment lighting to fill in shadows naturally */}
-        <Environment preset="city" />
-        
+        {/* Contrast lighting to show depth and shadows */}
+        <ambientLight intensity={0.4} color="#ffffff" />
+        <directionalLight position={[20, 30, 20]} intensity={2.0} color="#ffffff" castShadow shadow-mapSize={[2048, 2048]} />
+        <directionalLight position={[-20, 20, -20]} intensity={0.8} color="#e0f0ff" />
+
+        {/* Essential for PBR reflections (makes metal look like metal and floor look glossy) */}
+        <Environment preset="warehouse" />
+
         <FactoryModel />
         <CameraController />
       </Suspense>

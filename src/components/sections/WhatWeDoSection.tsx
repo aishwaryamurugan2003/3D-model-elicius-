@@ -74,7 +74,14 @@ function TiltCard({ pillar, index }: { pillar: any; index: number }) {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-100px" }}
         transition={{ duration: 0.5, delay: index * 0.1 }}
-        className="relative w-full h-full p-8 rounded-2xl glass-card group cursor-none flex flex-col items-start gap-4"
+        className="relative w-full h-full p-8 rounded-2xl group cursor-none flex flex-col items-start gap-4"
+        style={{
+          background: "linear-gradient(145deg, rgba(255,255,255,0.07) 0%, rgba(255,255,255,0.02) 100%)",
+          backdropFilter: "blur(16px)",
+          WebkitBackdropFilter: "blur(16px)",
+          border: "1px solid rgba(255,255,255,0.12)",
+          boxShadow: "0 8px 32px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.08)",
+        }}
       >
         <div 
           className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
@@ -82,16 +89,16 @@ function TiltCard({ pillar, index }: { pillar: any; index: number }) {
             background: "radial-gradient(circle at center, rgba(110,36,255,0.15) 0%, transparent 70%)"
           }}
         />
-        <div className="absolute inset-0 rounded-2xl ring-1 ring-white/10 group-hover:ring-[var(--color-primary)] transition-all duration-500 pointer-events-none shadow-[0_0_0_rgba(110,36,255,0)] group-hover:shadow-[0_0_20px_rgba(110,36,255,0.2)]" />
+        <div className="absolute inset-0 rounded-2xl ring-1 ring-white/15 group-hover:ring-[var(--color-primary)] transition-all duration-500 pointer-events-none shadow-[0_0_0_rgba(110,36,255,0)] group-hover:shadow-[0_0_30px_rgba(110,36,255,0.3)]" />
         
-        <div className="p-4 rounded-xl bg-white/5 border border-white/10 group-hover:bg-[var(--color-primary)]/20 transition-colors duration-500" style={{ transform: "translateZ(40px)" }}>
-          <Icon className="w-8 h-8 text-neutral-300 group-hover:text-white transition-colors" />
+        <div className="p-4 rounded-xl bg-white/10 border border-white/15 group-hover:bg-[var(--color-primary)]/20 transition-colors duration-500" style={{ transform: "translateZ(40px)" }}>
+          <Icon className="w-8 h-8 text-white/80 group-hover:text-white transition-colors" />
         </div>
         
         <h3 className="text-xl font-bold text-white mt-4" style={{ transform: "translateZ(30px)" }}>
           {pillar.title}
         </h3>
-        <p className="text-neutral-400 leading-relaxed" style={{ transform: "translateZ(20px)" }}>
+        <p className="text-neutral-300 leading-relaxed" style={{ transform: "translateZ(20px)" }}>
           {pillar.description}
         </p>
       </motion.div>
@@ -117,7 +124,7 @@ export default function WhatWeDoSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="text-neutral-400 max-w-2xl mx-auto text-lg"
+            className="text-neutral-300 max-w-2xl mx-auto text-lg"
           >
             We bridge the gap between physical systems and artificial intelligence.
           </motion.p>
